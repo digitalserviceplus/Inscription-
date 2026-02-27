@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'inscription UCAO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background">
+    <div class="form-container">
+        <form action="traitement.php" method="POST">
+            <h2>Inscription</h2>
+
+            <div class="input-group">
+                <input type="text" name="nom" required>
+                <label>Nom</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="prenom" required>
+                <label>Prénom</label>
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" required>
+                <label>Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" name="telephone" required>
+                <label>Téléphone</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" required>
+                <label>Mot de passe</label>
+            </div>
+
+            <div class="input-group">
+                <textarea name="commentaire" rows="4" required></textarea>
+                <label>Commentaire</label>
+            </div>
+            <button type="submit">S'inscrire</button>
+            <audio id="myAudio" src="monson.mp3"></audio>
+            <center>
+                <div class="container">
+                    <a href="javascript:void(0)" class="btn" onclick="changeState(0)">PLAY</a>
+                    <a href="javascript:void(0)" class="btn" onclick="changeState(1)">PAUSE</a>
+                    <a href="javascript:void(0)" class="btn active" onclick="changeState(2)">STOP</a>
+                </div>
+            </center>
+        </form>
+    </div>
+</div>
+   
+   <script>
+        function changeState(x) {
+            let btns = document.querySelectorAll('.btn');
+            let audio = document.getElementById('myAudio');
+
+            // Suppression de la classe active sur tous les boutons
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+
+            // Ajout de la classe active sur le bouton sélectionné
+            btns[x].classList.add('active');
+
+            // Logique de contrôle de l'audio
+            if (x === 0) {
+                audio.play(); // Play
+            } else if (x === 1) {
+                audio.pause(); // Pause
+            } else if (x === 2) {
+                audio.pause(); 
+                audio.currentTime = 0; // Stop (Pause + retour à zéro)
+            }
+        }
+    </script>
+</body>
+</html>
